@@ -15,3 +15,13 @@
 @media(max-width:380px){.hero h1{font-size:55px}.search-tabs{gap:17px}.search-tab{font-size:8px}.intro-stats{gap:8px}.intro-stats strong{font-size:25px}.intro-stats div>span{font-size:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.hero-photo{transform:none!important}}
 @media(pointer:coarse){.place-card:hover{transform:none!important}}
+/* Added search filters preserve the original Aqua discovery contract. */
+.search-fields{grid-template-columns:1.1fr .95fr .8fr .85fr 1.12fr auto;}
+.field{padding-right:14px;margin-right:13px;}
+.search-submit{min-width:146px;gap:17px;padding:16px 15px;}
+.search-feedback{display:flex;align-items:center;gap:14px;max-width:min(600px,calc(100vw - 44px));z-index:10;line-height:1.45;}
+.search-feedback a{white-space:nowrap;text-decoration:underline;text-underline-offset:3px;color:#7d6841;}
+@media(max-width:1000px){.search-fields{grid-template-columns:repeat(3,minmax(0,1fr));}.search-submit{grid-column:1/-1;margin-top:9px;width:100%;min-width:unset}.field:nth-child(3){border-right:0;margin-right:0}.field:nth-child(4){border-top:1px solid var(--line);padding-top:14px}.field-budget{border-top:1px solid var(--line);padding-top:14px}.field-budget select{font-size:12px}}
+@media(max-width:700px){.search-fields{grid-template-columns:1fr 1fr;}.field:nth-child(3){grid-column:auto;border-right:1px solid var(--line);margin-right:0;padding-right:12px}.field:nth-child(4){border-top:0;border-right:0;padding:7px 0 7px 12px}.field-budget{grid-column:1/-1;border-top:1px solid var(--line);padding:14px 0 5px}.search-feedback{left:0;padding:10px 12px;max-width:100%;flex-wrap:wrap}.search-feedback a{white-space:normal}.field select{font-size:11px}}
+
+.brand-mark-dark{display:none}.site-header.is-scrolled .brand-mark-light{display:none}.site-header.is-scrolled .brand-mark-dark{display:block}

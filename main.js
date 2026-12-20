@@ -20,22 +20,42 @@
     menuButton.setAttribute('aria-label', 'Open menu');
   }));
 
-  document.querySelectorAll('.search-tab').forEach(tab => tab.addEventListener('click', () => {
+  const setSearchMode = mode => {
     document.querySelectorAll('.search-tab').forEach(button => {
-      const active = button === tab;
+      const active = button.textContent.trim().toLowerCase() === mode.toLowerCase();
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
     });
-  }));
+  };
+  document.querySelectorAll('.search-tab').forEach(tab => tab.addEventListener('click', () => setSearchMode(tab.textContent.trim())));
+  document.querySelectorAll('a[data-mode]').forEach(link => link.addEventListener('click', () => setSearchMode(link.dataset.mode)));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !mobileNav.hidden) {
+      mobileNav.hidden = true;
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open menu');
+      menuButton.focus();
+    }
+  });
   const searchForm = document.querySelector('#property-search');
   const feedback = document.querySelector('#search-feedback');
+  const feedbackCopy = document.querySelector('#search-feedback-copy');
+  const whatsappLink = document.querySelector('#search-whatsapp-link');
   searchForm.addEventListener('submit', event => {
     event.preventDefault();
-    const area = new FormData(searchForm).get('location');
+    const data = new FormData(searchForm);
     const mode = document.querySelector('.search-tab.is-active').textContent.trim();
-    feedback.textContent = `Your ${mode.toLowerCase()} search for ${area} is ready. Contact AQUA for current availability.`;
+    const details = [
+      `I am looking to ${mode.toLowerCase()} a property in Dubai.`,
+      `Location: ${data.get('location')}.`,
+      `Type: ${data.get('type')}.`,
+      `Bedrooms: ${data.get('bedrooms')}.`,
+      `Bathrooms: ${data.get('bathrooms')}.`,
+      `Budget: ${data.get('budget')} AED.`
+    ].join(' ');
+    whatsappLink.href = `https://wa.me/971565017690?text=${encodeURIComponent(`Hello AQUA Properties, ${details}`)}`;
+    feedbackCopy.textContent = 'Your criteria are ready. Continue to WhatsApp to ask AQUA about current availability; nothing is sent automatically.';
     feedback.classList.add('show');
-    window.setTimeout(() => feedback.classList.remove('show'), 4500);
   });
 
   if ('IntersectionObserver' in window && !reducedMotion) {

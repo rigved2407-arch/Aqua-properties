@@ -2,7 +2,7 @@
 
 1. Deliver a responsive premium homepage redesign for Aqua Properties, serving Dubai buyers, renters, sellers, and investors.
 2. Preserve the official Aqua Properties logo, core brand cues, and Buy / Off Plan / Rent discovery labels.
-3. Present Dubai-focused property discovery with a clear search interface; do not invent live listings, prices, guarantees, or company claims.
+3. Present Dubai-focused property discovery with the original filters: location, property type, bedrooms, bathrooms, and AED budget. Do not invent live listings, prices, guarantees, or company claims. The enquiry handoff should carry selected criteria to WhatsApp and state that no message is sent automatically.
 4. Use bespoke Dubai/property visuals in the hero and editorial discovery cards.
 5. Retain official contact pathways and information: +971 4 518 7555, info@aquaproperties.com, WhatsApp +971 56 501 7690, PO Box 112985, Umm Al Sheif, Sheikh Zayed Road, Dubai, UAE, ORN 303.
 6. Add high-end 3D-inspired effects through layered hero depth, card perspective/hover elevation, and restrained reveal motion. Keep content usable without motion and honor `prefers-reduced-motion`.

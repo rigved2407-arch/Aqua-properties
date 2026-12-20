@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#092c31">
   <meta name="description" content="A considered way to discover Dubai. Explore the next move with AQUA Properties.">
+  <meta property="og:title" content="AQUA Properties — Find your place in Dubai">
+  <meta property="og:description" content="A more thoughtful way to find your next home, investment, or opportunity in Dubai.">
+  <meta property="og:type" content="website">
   <title>AQUA Properties — Find your place in Dubai</title>
   <link rel="icon" href="/aqua-icon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,14 +18,14 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="site-header">
-    <a class="brand" href="#top" aria-label="AQUA Properties home"><img class="brand-mark" src="/aqua-wordmark.svg" alt="AQUA Properties"></a>
+    <a class="brand" href="#top" aria-label="AQUA Properties home"><img class="brand-mark brand-mark-light" src="/aqua-wordmark.svg" alt="AQUA Properties"><img class="brand-mark brand-mark-dark" src="/aqua-wordmark-dark.svg" alt=""></a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#discover">Buy</a><a href="#discover">Off Plan</a><a href="#discover">Rent</a><a href="#services">Sell with us</a>
+      <a href="#discover" data-mode="Buy">Buy</a><a href="#discover" data-mode="Off Plan">Off Plan</a><a href="#discover" data-mode="Rent">Rent</a><a href="#services">Sell with us</a>
     </nav>
     <div class="header-actions"><a class="header-contact" href="tel:+97145187555">+971 4 518 7555</a><a class="contact-pill" href="https://wa.me/971565017690?text=Hello%20AQUA%20Properties%2C%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noreferrer">Let’s talk <span aria-hidden="true">↗</span></a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span></button>
     </div>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden><a href="#discover">Buy</a><a href="#discover">Off Plan</a><a href="#discover">Rent</a><a href="#services">Sell with us</a><a href="tel:+97145187555">Call AQUA</a></nav>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden><a href="#discover" data-mode="Buy">Buy</a><a href="#discover" data-mode="Off Plan">Off Plan</a><a href="#discover" data-mode="Rent">Rent</a><a href="#services">Sell with us</a><a href="tel:+97145187555">Call AQUA</a></nav>
   </header>
 
   <main id="main">
@@ -46,9 +49,11 @@
             <label class="field field-location"><span>Location</span><select name="location"><option>All Dubai</option><option>Dubai Marina</option><option>Palm Jumeirah</option><option>Downtown Dubai</option></select></label>
             <label class="field"><span>Property type</span><select name="type"><option>Any type</option><option>Apartment</option><option>Villa</option><option>Townhouse</option></select></label>
             <label class="field"><span>Bedrooms</span><select name="bedrooms"><option>Any beds</option><option>1 bedroom</option><option>2 bedrooms</option><option>3+ bedrooms</option></select></label>
-            <button class="search-submit" type="submit"><span>Explore homes</span><span class="search-arrow" aria-hidden="true">↗</span></button>
+            <label class="field"><span>Bathrooms</span><select name="bathrooms"><option>Any baths</option><option>1 bathroom</option><option>2 bathrooms</option><option>3+ bathrooms</option></select></label>
+            <label class="field field-budget"><span>Budget (AED)</span><select name="budget"><option>Any budget</option><option>Under 1 million</option><option>1–2 million</option><option>2–5 million</option><option>5 million+</option></select></label>
+            <button class="search-submit" type="submit"><span>Ask AQUA</span><span class="search-arrow" aria-hidden="true">↗</span></button>
           </div>
-          <p class="search-feedback" id="search-feedback" aria-live="polite"></p>
+          <div class="search-feedback" id="search-feedback" role="status" aria-live="polite"><span id="search-feedback-copy"></span><a id="search-whatsapp-link" href="https://wa.me/971565017690" target="_blank" rel="noreferrer">Continue in WhatsApp ↗</a></div>
         </form>
         <div class="search-caption"><span>Made for your next chapter</span><span>Dubai · UAE</span></div>
       </div>
@@ -68,11 +73,11 @@
       <div class="section-kicker reveal"><span>03 / Explore Dubai</span><span class="kicker-line"></span><span>Places with a point of view</span></div>
       <div class="places-heading reveal"><h2 class="display" id="places-title">A city of <em>possibility.</em></h2><a class="underlined-link" href="#contact">Find your neighbourhood <span aria-hidden="true">↗</span></a></div>
       <div class="places-grid">
-        <a class="place-card card-large tilt-card reveal" href="https://www.aquaproperties.com/" aria-label="Discover Palm Jumeirah with AQUA Properties">
+        <a class="place-card card-large tilt-card reveal" href="https://wa.me/971565017690?text=Hello%20AQUA%20Properties%2C%20I%20am%20interested%20in%20properties%20in%20Palm%20Jumeirah." target="_blank" rel="noreferrer" aria-label="Ask AQUA about properties in Palm Jumeirah">
           <div class="card-image"><img src="/manus-storage/public/async-images/2OJTOgYrvSKYJcEKqtEfZ5/image-2.webp" alt="Contemporary waterfront villa framed by palms on Palm Jumeirah" loading="lazy"><span class="card-tag">AREA SPOTLIGHT</span><span class="card-number">01</span></div>
           <div class="card-meta"><div><span class="meta-label">Island living</span><h3>Palm Jumeirah</h3></div><span class="circle-arrow" aria-hidden="true">↗</span></div>
         </a>
-        <a class="place-card card-small tilt-card reveal" href="https://www.aquaproperties.com/" aria-label="Discover Downtown Dubai with AQUA Properties">
+        <a class="place-card card-small tilt-card reveal" href="https://wa.me/971565017690?text=Hello%20AQUA%20Properties%2C%20I%20am%20interested%20in%20properties%20in%20Downtown%20Dubai." target="_blank" rel="noreferrer" aria-label="Ask AQUA about properties in Downtown Dubai">
           <div class="card-image"><img src="/manus-storage/public/async-images/2OJTOgYrvSKYJcEKqtEfZ5/image-3.webp" alt="Warm, light-filled Downtown Dubai residence overlooking the skyline" loading="lazy"><span class="card-tag">CITY LIVING</span><span class="card-number">02</span></div>
           <div class="card-meta"><div><span class="meta-label">The heart of the city</span><h3>Downtown Dubai</h3></div><span class="circle-arrow" aria-hidden="true">↗</span></div>
         </a>
@@ -95,7 +100,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><a class="brand" href="#top" aria-label="AQUA Properties home"><img class="brand-mark" src="/aqua-wordmark.svg" alt="AQUA Properties"></a><span class="footer-note">A considered way to move in Dubai.</span><div class="footer-social"><a href="https://www.instagram.com/aquapropertiesdubai/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.linkedin.com/company/aqua-properties/posts/?feedView=all" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://www.facebook.com/aquaproperties/" target="_blank" rel="noreferrer">Facebook</a></div><span class="copyright">© AQUA Properties 2026 · ORN 303</span></footer>
+  <footer class="site-footer"><a class="brand" href="#top" aria-label="AQUA Properties home"><img class="brand-mark" src="/aqua-wordmark.svg" alt="AQUA Properties"></a><span class="footer-note">A considered way to move in Dubai.</span><div class="footer-social"><a href="https://www.instagram.com/aquapropertiesdubai/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.linkedin.com/company/aqua-properties/posts/?feedView=all" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://www.facebook.com/aquaproperties/" target="_blank" rel="noreferrer">Facebook</a><a href="https://www.youtube.com/channel/UCKFjL5RvMKmTxFGw0DrFINQ" target="_blank" rel="noreferrer">YouTube</a></div><span class="copyright">© AQUA Properties 2026 · ORN 303</span></footer>
   <script src="/main.js" defer></script>
 </body>
 </html>
