@@ -8,9 +8,9 @@ Static responsive homepage prototype in semantic HTML, CSS, and vanilla JavaScri
 - **Core principles:** aspirational but trustworthy; property search stays immediate; depth is purposeful rather than ornamental; layouts remain calm, accessible, and responsive.
 - **Color philosophy:** Aqua's deep teal anchors the brand. Warm ivory, limestone, and muted brass make the experience feel tactile and residential rather than flashy.
 - **Layout paradigm:** generous editorial split compositions with a wide immersive hero, compact layered search console, and image-led discovery modules.
-- **Signature elements:** fine brass rules and eyebrow labels; perspective-lifted image cards; softly lit translucent search surface.
-- **Interaction philosophy:** clear click/focus feedback, subtle cursor-driven depth on fine pointers, and reduced-motion alternatives.
-- **Animation:** 500–900ms reveal transitions with restrained easing; card tilt bounded to a few degrees, mouse parallax limited to a small offset; no motion required to understand content. All non-essential animation is disabled for `prefers-reduced-motion`.
+- **Signature elements:** fine brass rules and eyebrow labels; scroll-revealed floating image panels; a layered, softly lit search surface.
+- **Interaction philosophy:** cinematic, scroll-reactive depth balanced with clear click/focus feedback; pointer lighting is limited to fine pointers, and motion always yields to accessibility preferences.
+- **Animation:** deepen the visual choreography with a hero image drifting on scroll, heading/search layers moving at distinct depths, large property imagery parallaxing inside perspective cards, soft pointer-following light, and a quiet brass reading-progress rail. Use one-shot perspective reveals rather than continuous spinning; no motion is required to understand content. Keep updates requestAnimationFrame-batched, avoid layout-triggering properties, and disable non-essential transforms for `prefers-reduced-motion`.
 - **Typography:** DM Sans for interface/body, Cormorant Garamond for editorial display; responsive `clamp()` hierarchy and high legibility.
 - **Brand essence:** a Dubai real-estate partner connecting people to considered property opportunities; assured, discerning, welcoming.
 - **Brand voice:** warm, direct, knowledgeable. Examples: “Find a place that feels like yours.” / “A considered way to move in Dubai.”

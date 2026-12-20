@@ -4,9 +4,48 @@
   const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
   const menuButton = document.querySelector('.menu-toggle');
   const mobileNav = document.querySelector('#mobile-nav');
-  const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 28);
-  updateHeader();
-  window.addEventListener('scroll', updateHeader, { passive: true });
+  const progressFill = document.querySelector('.scroll-meter span');
+  let scrollQueued = false;
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+  const paintScroll = () => {
+    const scrollY = window.scrollY;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    header.classList.toggle('is-scrolled', scrollY > 28);
+    if (progressFill) progressFill.style.transform = `scaleX(${scrollY / maxScroll})`;
+
+    if (!reducedMotion) {
+      const hero = document.querySelector('.hero');
+      const heroPhoto = document.querySelector('.hero-photo');
+      const heroContent = document.querySelector('.hero-content');
+      const searchPanel = document.querySelector('.search-panel');
+      const vh = window.innerHeight || 1;
+      const heroProgress = clamp(scrollY / (vh * 1.05), 0, 1);
+      heroPhoto.style.setProperty('--hero-depth', heroProgress.toFixed(3));
+      heroContent.style.setProperty('--hero-depth', heroProgress.toFixed(3));
+      searchPanel.style.setProperty('--hero-depth', heroProgress.toFixed(3));
+
+      document.querySelectorAll('.parallax-image').forEach(image => {
+        const rect = image.parentElement.getBoundingClientRect();
+        const progress = clamp((vh * .5 - rect.top - rect.height * .5) / (vh + rect.height), -0.5, 0.5);
+        image.style.setProperty('--image-drift', `${(progress * -74).toFixed(1)}px`);
+      });
+      const serviceImage = document.querySelector('.service-image');
+      const serviceRect = serviceImage.parentElement.getBoundingClientRect();
+      const serviceProgress = clamp((vh * .5 - serviceRect.top - serviceRect.height * .5) / (vh + serviceRect.height), -0.5, 0.5);
+      serviceImage.style.setProperty('--service-depth', `${(serviceProgress * -68).toFixed(1)}px`);
+    }
+    scrollQueued = false;
+  };
+  const onScroll = () => {
+    if (!scrollQueued) {
+      scrollQueued = true;
+      window.requestAnimationFrame(paintScroll);
+    }
+  };
+  paintScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
 
   menuButton.addEventListener('click', () => {
     const open = menuButton.getAttribute('aria-expanded') === 'true';
@@ -37,6 +76,7 @@
       menuButton.focus();
     }
   });
+
   const searchForm = document.querySelector('#property-search');
   const feedback = document.querySelector('#search-feedback');
   const feedbackCopy = document.querySelector('#search-feedback-copy');
@@ -59,13 +99,13 @@
   });
 
   if ('IntersectionObserver' in window && !reducedMotion) {
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
+        revealObserver.unobserve(entry.target);
       }
     }), { threshold: 0.13, rootMargin: '0px 0px -30px 0px' });
-    document.querySelectorAll('.reveal').forEach(item => observer.observe(item));
+    document.querySelectorAll('.reveal').forEach(item => revealObserver.observe(item));
   } else {
     document.querySelectorAll('.reveal').forEach(item => item.classList.add('is-visible'));
   }
@@ -76,9 +116,9 @@
         const bounds = card.getBoundingClientRect();
         const x = (event.clientX - bounds.left) / bounds.width;
         const y = (event.clientY - bounds.top) / bounds.height;
-        const rx = (0.5 - y) * 3.2;
-        const ry = (x - 0.5) * 3.6;
-        card.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(4px)`;
+        card.style.setProperty('--pointer-x', `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty('--pointer-y', `${(y * 100).toFixed(1)}%`);
+        card.style.transform = `perspective(1200px) rotateX(${((0.5 - y) * 5.5).toFixed(2)}deg) rotateY(${((x - 0.5) * 6.5).toFixed(2)}deg) translateZ(8px)`;
       });
       card.addEventListener('pointerleave', () => { card.style.transform = ''; });
     });
@@ -88,8 +128,12 @@
       const bounds = hero.getBoundingClientRect();
       const dx = (event.clientX - bounds.left) / bounds.width - .5;
       const dy = (event.clientY - bounds.top) / bounds.height - .5;
-      heroPhoto.style.transform = `scale(1.055) translate3d(${dx * -7}px, ${dy * -5}px, 0)`;
+      heroPhoto.style.setProperty('--pointer-x', `${(dx * -12).toFixed(1)}px`);
+      heroPhoto.style.setProperty('--pointer-y', `${(dy * -9).toFixed(1)}px`);
     });
-    hero.addEventListener('pointerleave', () => { heroPhoto.style.transform = ''; });
+    hero.addEventListener('pointerleave', () => {
+      heroPhoto.style.setProperty('--pointer-x', '0px');
+      heroPhoto.style.setProperty('--pointer-y', '0px');
+    });
   }
 })();
