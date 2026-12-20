@@ -4,7 +4,7 @@ Hi [Client name],
 
 I’ve prepared a premium new homepage direction for AQUA Properties, with a cinematic Dubai-first presentation, refined interactive depth, and a clearer discovery journey. The search experience preserves the original location, property type, bedroom, bathroom, and AED budget criteria, with a contextual WhatsApp enquiry handoff.
 
-Here’s a short walkthrough: [AQUA website walkthrough](./aqua-properties-demo.mp4) — 16.5 seconds
+Here’s a short walkthrough of the new 3D scroll experience: [AQUA Properties — 3D walkthrough](./aqua-properties-3d-demo.mp4) — 19.2 seconds
 
 This preview demonstrates the experience; live inventory feeds and CRM integration can be connected in the next phase. I’d welcome your feedback on the visual direction and enquiry flow.
 
